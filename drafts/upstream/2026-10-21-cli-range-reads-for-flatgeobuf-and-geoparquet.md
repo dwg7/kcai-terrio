@@ -1,5 +1,7 @@
 > **更新（2026-11-19）**: **GeoParquet の部分は 0.9.0 で解決した**（CHANGELOG: URL の GeoParquet を範囲読み込みで読む。5 GB の `JPN.parquet` を bbox で `convert` すると 14 要求・16.3 MiB・7 秒・90 地物で、一時ファイルも残らない。2026-11-19 に確認）。**残るのは FlatGeobuf だけ**（0.9.0 でも `UScounties.fgb` の bbox 読みで約 14 MB を受け取る）。投稿するなら、タイトルと本文を FlatGeobuf だけに絞る（GeoParquet の記述は外す）。
 
+**Rechecked 2026-12-18 (0.14.2):** the FlatGeobuf part is resolved too (0.14.0, `--spat` reads the index and only the matching features by range requests): `convert --spat -100 40 -99 41` of `UScounties.fgb` received about 207 KiB (was 13.5 MiB), 12 features, identical to the local result. Both parts are resolved; no need to post (the "interrupted download leaves its temp file" remark was not rechecked).
+
 **Rechecked 2026-11-27 (0.10.0):** terrio 0.10.0 (PyPI wheel): the CLI still receives about 13.5 MB (2 requests) of `UScounties.fgb` for a bbox query; GeoParquet is read by range since 0.9.0.
 
 # Draft question for opengeos/terrio (not posted; hfu will review and post)

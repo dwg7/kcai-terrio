@@ -16,15 +16,15 @@ D = Path(__file__).resolve().parent.parent / "drafts" / "upstream"
 STATUS = {
     "2026-10-21-geojson-panic-on-multibyte-strings.md": ("posted", "hfu が #159 として投稿。作者が #161（baf4768）で修正。0.4.0 の配布版に入った（0.4.2 で確認）"),
     "2026-10-21-comment-on-159-csv-same-code.md": ("obsolete", "CSV も #161 で直ったので不要"),
-    "2026-10-21-zarr-parse-name-panic-on-multibyte-path.md": ("ready", "日本語の相対パスで panic。最新 main（6779102）と 0.4.2 でも再現。**#159 と同じ型で、最優先**"),
+    "2026-10-21-zarr-parse-name-panic-on-multibyte-path.md": ("obsolete", "不要。0.14.2 で直った（日本語の相対パスで通る。0.10.0 までは panic）"),
     "2026-10-21-shapefile-cp932-not-decoded.md": ("obsolete", "取り下げ。0.7.0 で .cpg=CP932 の属性を読めるようになった（#406）"),
     "2026-10-21-jgd2011-geoid-heights-unchanged.md": ("obsolete", "取り下げ。2 次元の EPSG:6668 を使った誤り。3 次元の 6667 なら適用される（GDAL とも一致）"),
     "2026-10-21-web-mercator-fails-at-south-pole.md": ("obsolete", "取り下げ。0.7.0 で直った（GDAL と同じ値）"),
     "2026-10-21-translate-ot-int16-leaves-out-of-range-nodata.md": ("obsolete", "取り下げ。GDAL 3.13.3 は terrio と同じく範囲外の nodata を残す（3.8.4 だけ丸める）"),
-    "2026-10-21-cog-tiling-scheme-ignored-and-dstalpha.md": ("ready", "質問・要望（GDAL 3.8.4 と 3.13.3 で比較済み）。TILING_SCHEME が黙って無視される、--dstalpha がない"),
+    "2026-10-21-cog-tiling-scheme-ignored-and-dstalpha.md": ("ready", "要望（GDAL 3.8.4・3.13.3 と比較済み）。**0.14.2 では `--dstalpha` は入り、`TILING_SCHEME` は警告が出る**。残りは `TILING_SCHEME` の対応の要望だけ（書き直してから投稿）"),
     "2026-10-24-rust-docs-dependency-version-does-not-resolve.md": ("obsolete", "取り下げ。0.7.0 で docs/rust.md が直った"),
     "2026-11-19-terrio-js-openurl-large-raster-pmtiles-panics.md": ("ready", "terrio-js 0.9.0 の退行: 大きなラスタの PMTiles（30 GB）の openUrl が capacity overflow で panic。0.7.0・0.8.0 は開く。CLI は影響なし。再現手順つき。**最優先**"),
-    "2026-10-21-cli-range-reads-for-flatgeobuf-and-geoparquet.md": ("ready", "質問。CLI の FlatGeobuf は全量取得（JS 版は範囲読み）。**GeoParquet は 0.9.0 で解決**。投稿するなら FlatGeobuf だけに絞る"),
+    "2026-10-21-cli-range-reads-for-flatgeobuf-and-geoparquet.md": ("obsolete", "不要。GeoParquet は 0.9.0、FlatGeobuf は 0.14.0 で、CLI も範囲読み込みになった（0.14.2 で確認）"),
 }
 LIMIT = 7000  # GitHub の URL 長の実用的な上限の目安（超えたら貼り付けで投稿）
 

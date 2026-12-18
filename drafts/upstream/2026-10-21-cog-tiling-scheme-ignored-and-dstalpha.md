@@ -8,6 +8,8 @@ Hello, and thank you for terrio. I am replacing a GDAL pipeline that makes web-m
 
 terrio 0.3.2 (PyPI wheel, Linux x86_64) and main at `6779102` (2026-10-21, built from source). Both behave the same.
 
+**Rechecked 2026-12-18 (0.14.2):** `warp --dstalpha` exists since 0.12.0 and matches `gdalwarp -dstalpha -r bilinear` (GDAL 3.13.4) pixel for pixel with `--grid-invariant false` (2 bands, 520x522). `TILING_SCHEME` is still not supported, but terrio now prints `warning: driver COG does not support creation option TILING_SCHEME` (pixel size stays 12.33 m; GDAL gives 9.55 m). So only part 1 remains, and only as a request for support; the silent ignore is gone.
+
 **Rechecked 2026-11-27 (0.10.0):** terrio 0.10.0 (PyPI wheel): `TILING_SCHEME` is still ignored (12.32 m) and `warp` still has no `--dstalpha`.
 
 **Rechecked 2026-11-04 (0.7.0):** terrio 0.7.0 (PyPI wheel): `TILING_SCHEME` is still ignored (12.32 m) and `warp` still has no `--dstalpha`.

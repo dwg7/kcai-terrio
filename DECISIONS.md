@@ -247,3 +247,10 @@
 
 - `AGENTS.md` に「再開の手順」（環境の作り方、比較用の GDAL・PDAL、確認用のスクリプト、終わりの手順）を足した。`QUESTIONS.md` を現状に合わせて書き直した（A: reviewed、版つきの束、盲検。B: 定期実行、移行表、下書きの投稿）。`miso/terrio.md` の `/inventory/next-actions` と、動かしていない領域の一覧を更新した。
 - 現状: terrio 0.10.0 まで追随済み。`miso/terrio.md` は約 600 行・受け入れテスト 26 本。GDAL・PDAL・tippecanoe との比較で、dwg7 の工程に関わる範囲は一致（例外は `warp` の既定、`terrio tile` の低ズーム、Zarr の行の向き、点のタイルの間引きがない）。terrio-js の退行と Zarr の日本語パスなどが残る。ブランチは `main` のみ。
+
+## 2026-12-18: terrio 0.14.2 への追随（再開後の最初の作業）
+
+- 0.10.0 から 6 版（0.11.0〜0.14.2）進んでいたので、OGC API の比較より追随を優先した（`plays/2026-12-18-0-14-2-catch-up.md`）。`opengeos/terrio` は読み取りだけの浅いクローンで CHANGELOG を読んだ（投稿・PR はしていない）。
+- 直った: 日本語の相対パスの panic、`warp --dstalpha`、FlatGeobuf の CLI の範囲読み込み。残る: terrio-js の大きなラスタ PMTiles の panic（最優先の下書き）、`TILING_SCHEME`（警告つきで未対応）。上流の下書き 2 件（Zarr、FlatGeobuf）は不要（`obsolete`）にした。
+- 画素 19 項目・点群 21 種は 0.10.0 と同じ結果。0.11〜0.14 の新機能の大半は未確認。次の候補は、公式ノートブック・MCP・GeoParquet・Zarr/GRIB の再実行と、OGC API Features・WFS の比較。
+

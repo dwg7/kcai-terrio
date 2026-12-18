@@ -28,6 +28,8 @@ console.log(JSON.stringify(d.info()).slice(0, 200));
 
 The file is a 30.5 GB raster PMTiles (Terrarium z9). A small vector PMTiles (`https://depot.optgeo.org/ksj_n03_hkd.pmtiles`) still opens in 0.9.0. The CLI, `terrio info <same url>`, takes 3.5 s and 12 requests with 0.9.0.
 
+**Rechecked 2026-12-18 (0.14.2):** terrio-js 0.14.2 (npm, Node 22) still panics with `capacity overflow` on the same URL (the process exits). The small vector PMTiles and `UScounties.fgb` still open (0.9 s, 0.7 s). Note that 0.14.1 moved the threads and memory64 modules into separate npm packages; the default build behaves the same.
+
 **Rechecked 2026-11-27 (0.10.0):** terrio-js 0.10.0 still panics with `capacity overflow` on the same URL. The `core` and `threads` builds in the npm package behave the same. In Node the panic ends the process (the error cannot be caught with `try/catch`), so run each URL in its own process. 0.8.0 still opens it in 4.1 s.
 
 ## What I do not know

@@ -22,8 +22,8 @@
 - 呼び名: miso(旧称 kcaim)。ファイルは `miso/terrio.md`。
 - 種別: **探索・理解型**(terrio を理解し比較する)に、**運用型**の層(dwg7 の地理空間の前処理を terrio で置き換えられるかの判断支援)を載せる。
 - 作成: hfu の指示のもと、AI(Claude)が書いた。**人による内容確認は未了**。`dwg7/kcai-terrio` の踏み跡 46 本(`knowledge/`)から移植(2026-11-07)。
-- 範囲: terrio 0.3.2〜**0.10.0**(2026-10-20〜11-25)の挙動。確かめた版は各オブジェクトに書く。
-- 範囲外: ①terrio の最新版(0.10.0 より新しい版)。②GDAL・PROJ・PDAL そのものの使い方。③terrio の内部設計の評価、法的な判断(ライセンスの適否)。④日本以外のデータの網羅的な確認。⑤terrio への投稿・働きかけ(人が個人として行う)。
+- 範囲: terrio 0.3.2〜**0.14.2**(2026-10-20〜12-16)の挙動。0.11.0〜0.14.2 は、2026-12-18 に一部だけ動かした(`/traces/catch-up-0-14-2`)。確かめた版は各オブジェクトに書く。
+- 範囲外: ①terrio の最新版(0.14.2 より新しい版)。②GDAL・PROJ・PDAL そのものの使い方。③terrio の内部設計の評価、法的な判断(ライセンスの適否)。④日本以外のデータの網羅的な確認。⑤terrio への投稿・働きかけ(人が個人として行う)。
 - 観察者の位置: 書き手は terrio の**外部観察者**。作者でも上流の貢献者でもない。動かした範囲(`played`)と、ドキュメント・ソースを読んだだけの範囲(`read-docs` / `read-source`)を区別する。大きなデータ・認証が要る環境・Windows/macOS は確かめていない(Linux x86_64 のみ)。
 - 単位: ほとんどの事実は「**terrio のある版 × あるインターフェース**(CLI / Python / JS / Rust / MCP)」の組を単位とする。インターフェースで挙動が違う(`/assets/cloud-native-reads`)。
 - 正本: この `.md` ファイル。`dwg7/kcai-terrio` の `knowledge/` の踏み跡 46 本は、**拡張の根拠**として別に残してある(`/system-record/relation-to-kcai`)。
@@ -69,7 +69,7 @@
 
 # /sources/registries
 - 名称: PyPI(terrio)、crates.io(terrio、terrio-crs)、npm(terrio-js)
-- 最新: **0.10.0**(2026-11-25)。0.9.0=11-14〜15 より前の履歴: リリース履歴: 0.3.2=10-20、0.4.0〜0.4.2=10-22、0.5.0=10-24、0.6.0=10-31、0.6.1=11-01、0.7.0=11-03、0.8.0=11-08、0.9.0=11-14〜15、**0.10.0=11-24〜25**。0.9.0 → 0.10.0 は **205 コミット・約 +13 万行**、0.7.0 から 0.10.0 まで約 500 コミット。0.9.0・0.10.0 に破壊的変更が多い(`/assets/version-notes`)
+- 最新: **0.14.2**(2026-12-15〜16。0.11.0=11-30、0.12.0=12-06、0.13.0=12-08、0.13.1=12-09、0.14.0=12-14、0.14.1=12-15(crates.io・npm のみ)、0.14.2=12-15(PyPI ほか))。以下は 0.10.0 時点の記述: 0.10.0(2026-11-25)。0.9.0=11-14〜15 より前の履歴: リリース履歴: 0.3.2=10-20、0.4.0〜0.4.2=10-22、0.5.0=10-24、0.6.0=10-31、0.6.1=11-01、0.7.0=11-03、0.8.0=11-08、0.9.0=11-14〜15、**0.10.0=11-24〜25**。0.9.0 → 0.10.0 は **205 コミット・約 +13 万行**、0.7.0 から 0.10.0 まで約 500 コミット。0.9.0・0.10.0 に破壊的変更が多い(`/assets/version-notes`)
 
 # /sources/gdal-comparisons
 - 名称: GDAL 3.8.4 / PROJ 9.4(Ubuntu apt)、GDAL 3.13.3 / PDAL 2.10.2(conda-forge)
@@ -106,11 +106,12 @@
 - **遠隔 Zarr(0.7.0、NOAA HRRR、`AWS_NO_SIGN_REQUEST=YES` の S3)**: `ZARR:"/vsis3/hrrrzarr/…"` で `info` が通る(1799×1059、座標系は `unknown`)。
 - **OGC API Features / WFS(0.7.0)**: `OAPIF:https://demo.pygeoapi.io/master/collections/lakes` の `info` と、ページ送り(`--oo PAGE_SIZE=3`)つきの GeoPackage への変換が通る。`WFS:`(demo.mapserver.org、1.1.0)の `info` が層を列挙する。
 - 詳細: `kcai:cloud-native-read-behavior-matrix`、`kcai:cog-remote-window-overview-and-warp`、`kcai:pmtiles-remote-reading`、`kcai:terrio-js-cloud-native-reads-in-browser`、`kcai:terrio-stac-and-stacit`
+- **0.14.2 での変化(verified、2026-12-18、played)**: ①**FlatGeobuf も CLI の `convert --spat` が範囲読み込み**(UScounties の bbox で約 207 KiB・12 地物、ローカルの結果と完全に同一。0.10.0 までは 13.5 MiB の全量。0.14.0 の変更。索引つきで、範囲が狭いとき)。したがって **FlatGeobuf・GeoParquet・COG・PMTiles は、CLI・Python・ブラウザのどれでも範囲読み込みが基本**(GeoParquet の 5 GB は 0.14.2 では未再測定)。②**terrio-js の大きなラスタ PMTiles(30.5 GB)の `openUrl` は 0.14.2 でも `capacity overflow` で panic**(退行は続く。0.9.0〜0.14.2)。小さなベクタ PMTiles(0.9 秒)と FlatGeobuf(0.7 秒)は開く。③`Retry-After` を守って再試行する(0.14.1、`stated`)。④terrio-js の threads / memory64 は別の npm パッケージになった(`terrio-js-threads`・`terrio-js-memory64`。0.14.1、破壊的、`stated`)。
 
 # /assets/japan-local
 - status: verified(版つき。volatile)
 - 日本語の文字列: GeoJSON / CSV の日本語長文字列で panic したのは **0.3.2 まで**(#159)。**0.4.0 以降は通る**(Shapefile・FlatGeobuf・GeoPackage・PMTiles・GeoParquet・CSV)。
-- **Zarr の日本語の相対パス**: `terrio info 日本語/a.zarr` が **0.7.0 でも panic**(`zarr.rs` の `t[..5]`)。絶対パスと書き出しは通る。
+- **Zarr の日本語の相対パス(0.14.2 で解消、verified。以下は 0.10.0 までの記述)**: `terrio info 日本語/a.zarr` が **0.7.0 でも panic**(`zarr.rs` の `t[..5]`)。絶対パスと書き出しは通る。
 - Shapefile の CP932: **`.cpg` が `CP932` なら 0.7.0 で読める**(0.3.2〜0.5.0 は文字化け)。`.cpg` が無ければ文字化け(GDAL も同じ)。
 - 座標変換: JGD2011(`EPSG:6668`)→ 平面直角第IX系(`EPSG:6677`)は (139.767125, 35.681236) → **(−5992.919570392903, −35363.23774493004)**。GDAL と小数 9 桁以上で一致、0.3.2〜0.7.0 で同じ。旧日本測地系(`EPSG:4301` → `6668`)も約 1e-9 で一致(0.3.2)。
 - ジオイド: **3 次元** `EPSG:6667 → 6697`(高さ 50)で、**`TERRIO_NETWORK=ON`(PROJ の CDN の格子)が要る**。**0.10.0 は 13.3375(GSIGEO2011)で、GDAL 3.13.3(`PROJ_NETWORK=ON`)と小数 12 桁まで同じ**(0.3.2〜0.9.0 は JPGEO2024 の 13.2386 だった。0.10.0 で CRS の表が EPSG v13.102・PROJ 9.9.0 の識別になった)。**ネットワークなしでは、警告("geoid model did not apply … set TERRIO_NETWORK=ON or TERRIO_GRID_DIR")つきで高さは 50 のまま**。**2 次元の `EPSG:6668` では高さは変わらない**(GDAL も同じ)。(`kcai:vertical-datum-grids-and-geoid-in-japan`。0.9.0 以前の値の記述)
@@ -161,10 +162,10 @@
 
 # /decision-support/advice-for-dwg7
 - status: derived(根拠は `/assets/…`、`kcai:advice-for-dwg7`)
-- 1. 範囲読み込みは、**ブラウザ(terrio-js)**が最も広く効く。CLI・Python は、0.9.0 から GeoParquet も範囲読み込み(FlatGeobuf はまだ全量)。**terrio-js 0.9.0 は大きなラスタ PMTiles で panic**(0.8.0 まで)なので、版を固定する。
+- 1. 範囲読み込みは、**ブラウザ(terrio-js)**が最も広く効く。CLI・Python も、0.9.0 から GeoParquet、**0.14.0 から FlatGeobuf(`--spat`、索引つき)も範囲読み込み**。**terrio-js は 0.9.0〜0.14.2 で大きなラスタ PMTiles を開くと panic**(0.8.0 までは開く)なので、その用途では版を固定する(docs は 0.7.0)。
 - 2. 縮小は 0.7.0 以降なら `translate --outsize` でよい。古い版は原寸を読む。**GeoParquet は 0.9.0 から CLI・Python でも bbox で範囲読み込み**。
 - 3. **GDAL を捨てない。**新しい工程に入れるときは、小さな入力で GDAL と並べる(新旧の GDAL で)。**0.9.0 の `warp` は既定で `gdalwarp` と画素が違う**(`--grid-invariant false` で一致)。
-- 4. CP932 の Shapefile は `.cpg` を付ける。日本語の Zarr は絶対パスで。
+- 4. CP932 の Shapefile は `.cpg` を付ける(無ければ `SHAPE_ENCODING=CP932` か `--oo ENCODING=CP932`、0.14.0 以降)。日本語の相対パスの panic は 0.14.2 で直った(0.10.0 までは絶対パスで)。
 - 5. **版を固定**し、`scripts/recheck_known_issues.sh` で既知の穴を確かめる。
 - 6. 上流への報告は、再現の最小化・GDAL との突き合わせ・版の明記をして、**人が投稿**する。投稿が遅れると、他の人に先に直される。
 
@@ -222,7 +223,7 @@
 
 # /open-questions/unverified-0-7-0-areas
 - status: open
-- 動かして確かめていない領域（2026-11-27、0.10.0 時点）: STACTA、`terrio.dev/web` でのコマンドの実行、`preview` の画像の中身、OGC API Features・WFS の値（`info` と変換が通ることだけ確認）、MCP の書き込み系の呼び出し、点群の `zsmooth`・`splitter`・`chipper`・`locate`・`expression`・`overlay`、`terrio tile` の GTiff / WebP / `--webviewer` / `--kml`、`terrio zonal-stats` の `.zarr` 出力、`rasterize --background`、ベンチマークの数値、プレイグラウンド、Windows / macOS。**main（0.10.0 より先）の変更は、リリースされるまで確かめない**。
+- 動かして確かめていない領域（2026-12-18、0.14.2 時点。0.11〜0.14 の新機能の大半、公式ノートブック・MCP・STAC・GeoParquet の 5 GB・Zarr/GRIB の値の再実行も含む）: STACTA、`terrio.dev/web` でのコマンドの実行、`preview` の画像の中身、OGC API Features・WFS の値（`info` と変換が通ることだけ確認）、MCP の書き込み系の呼び出し、点群の `zsmooth`・`splitter`・`chipper`・`locate`・`expression`・`overlay`、`terrio tile` の GTiff / WebP / `--webviewer` / `--kml`、`terrio zonal-stats` の `.zarr` 出力、`rasterize --background`、ベンチマークの数値、プレイグラウンド、Windows / macOS。**main（0.14.2 より先）の変更は、リリースされるまで確かめない**。
 
 # /open-questions/reviewed-by
 - status: open
@@ -243,7 +244,7 @@
 
 # /acceptance-tests/japanese-attributes
 - query: 日本語の属性を持つ GeoJSON / CSV / Shapefile(CP932)を、terrio で Shapefile や FlatGeobuf に変換できるか
-- expected: GeoJSON / CSV は 0.4.0 以降で可(0.3.2 は panic)。CP932 の Shapefile は `.cpg` が `CP932` なら 0.7.0 で可。Zarr の日本語の相対パスは panic
+- expected: GeoJSON / CSV は 0.4.0 以降で可(0.3.2 は panic)。CP932 の Shapefile は `.cpg` が `CP932` なら 0.7.0 で可。Zarr の日本語の相対パスの panic は 0.14.2 で直った(0.10.0 までは panic)。0.14.0 以降は `SHAPE_ENCODING=CP932` でも読める。(以下は 0.10.0 までの記述)
 - requires: /assets/japan-local, /procedures/japanese-data-checklist
 - result: untested
 
@@ -396,6 +397,7 @@
 - `unsafe` は約 70 行(JPEG 2000 の FFI、SQLite のロック・mmap、SSE 命令など)、`panic!(` は約 65。`.unwrap()` は多い(試験コードを含む)。CLI は 8 MiB のスタックで実行し、起動に失敗したら呼び出しスレッドで実行する。リソース超過は `ResourceLimitError`(Python では `MemoryError`)で返る(0.6.0)。
 - ドキュメントの食い違い(0.3.2 で 14 件)の多くは、その後の版で直った。
 - 詳細: `kcai:terrio-source-quirks`、`kcai:japanese-path-panic-in-zarr-parse-name`
+- **0.14.2 で解決・変化(verified、2026-12-18)**: 日本語の相対パス(`terrio info 日本地図.tif`)の panic は**直った**。`warp --dstalpha` が**入った**(0.12.0。`gdalwarp -dstalpha` と `--grid-invariant false` で全画素一致)。COG の `TILING_SCHEME` は**警告が出る**ようになった(未対応のまま)。CP932 の Shapefile は `.cpg` が無いと文字化けのままだが、**`SHAPE_ENCODING=CP932` か `--oo ENCODING=CP932` で読める**(0.14.0)。**残る**: terrio-js の大きなラスタ PMTiles の panic、`warp` の既定が GDAL と画素一致しないこと、`TILING_SCHEME` の未対応、`terrio tile` の低ズームの差、Zarr の行の向き。
 
 # /assets/version-notes
 - status: stated(CHANGELOG の読み。動かしたものは該当の `/assets/…` に)。volatile
@@ -403,6 +405,7 @@
 - **0.10.0 の主な変更(`stated`)**: 破壊的変更 — **PROJ 文字列の未知の楕円体・データム・単位名(`+ellps=foo`、`+units=feet`)は、WGS 84・メートル・0 として読まず拒否**、廃止された EPSG コードは置き換え先ではなく**自身の定義**を保つ、CRS の表が **EPSG v13.102(PROJ 9.9.0)**に、新しい外部 `.ovr` は `INTERLEAVE=BAND`、Zstandard は `libzstd` なしで `zrip`(`ZSTD_LEVEL` が 4 まで効く)、Rust API の構造体にフィールド追加。新機能 — xarray の `.terrio` アクセサが `dem`・`sieve`・`proximity`・`fill_nodata`・`reclassify`・`viewshed`・`polygonize`・`contour`・`footprint`・`zonal_stats` を実行、ベクタ入力は WKT・GeoJSON・Shapely・境界の箱などなんでも受け付ける、`terrio zonal-stats` が `.zarr` のキューブで出力、`rasterize --background`(既存の DEM を標高属性で編集)、npm の `terrio-js/cog` と `terrio-js/geoparquet`、GRIB の遅延読みの改善、GeoParquet の GeoArrow 点の高速化、`terrio-js` の `openUrl` の要求数削減。
 - 使い方への影響: Python の `terrio.rio` を使うコードは、COG の `driver`、巨大な窓の例外の型が変わる。`TERRIO_ALLOWED_DRIVERS` を設定している環境は、空文字だと全拒否になる。
 - 詳細: CHANGELOG(v0.9.0、v0.8.0)
+- **0.11.0〜0.14.2 の主な変更(`stated`、CHANGELOG を読んだ。2026-12-18)**: 0.11.0 — ハイパースペクトル I/O、`warp` の進捗と中止、大きなベクタの PMTiles/MBTiles 書き出しのメモリ削減、`--srcwin` など複数値オプションの書き方の変更(破壊的)。0.12.0 — `warp` の `--srcalpha`/`--dstalpha`、等高線の出力順を `gdal_contour` に合わせた・`--polygons`、WFS は広告されたときだけページング、HFA・PNG・JPEG の遅延読み、Zarr の `COMPRESS`。0.13.0 — Zarr の圧縮水準、`terrio-crs` の npm パッケージ、`wbraster` 依存の削除。0.14.0 — INTERLIS XTF の読み込み、GeoParquet の書き出しオプション、FlatGeobuf の `--spat` 範囲読み込み、`SHAPE_ENCODING`、RFC 49 の円弧。0.14.1〜0.14.2 — Zarr v3 のシャーディング(`SHARD_SIZE`)と `MULTISCALES_LAYOUT`、`Retry-After`、terrio-js の threads / memory64 の分離(破壊的)、`open_stac`、書き込みの失敗で既存ファイルを壊さない。**動かして確かめたのは `/traces/catch-up-0-14-2` の項目だけ**。
 
 # /assets/comparison-with-alternatives
 - status: stated(作者の整理 + この宇宙の確認)
@@ -436,6 +439,7 @@
 # /traces/version-rechecks
 - status: verified(経過)
 - 2026-10-21 0.3.2 で初回の確認(25 ページのドキュメント、実データ、GDAL 3.8.4 との突き合わせ)。10-24 に 0.4.2、0.5.0(`stale` を解消)。11-04 に 0.7.0(南極点・CP932・docs の例が直っていたことを確認。縮小が概観から読める)。11-07 に、動かしていなかった領域(GRIB・遠隔 Zarr・STAC POST・OGC API Features・WFS・等高線・SQL・ブラウザの CLI)を 0.7.0 で確かめた(`plays/2026-11-07-catch-up.md`)。各回の記録は `plays/`(`/inventory/plays-index`)。
+- 2026-12-18、0.14.2: 既知の穴の再実行(日本語の相対パス・`--dstalpha`・FlatGeobuf の CLI が解決、`TILING_SCHEME` は警告、terrio-js の退行は残る)、画素の比較 19 項目(同じ)、点群フィルタ 21 種(一致)、ジオイド(同じ)。
 
 # /traces/gdal-comparison-environments
 - status: verified
@@ -464,6 +468,10 @@
 # /traces/catch-up-0-10-0
 - status: verified
 - 2026-11-27 に 0.10.0（0.9.0 から 205 コミット）を確認した（`plays/2026-11-27-0-10-0-catch-up.md`）。0.9.0 の挙動（GeoParquet の範囲読み込み、`warp` の既定の差）は変わらず。**ジオイドの値が JPGEO2024 から GSIGEO2011 になり GDAL 3.13.3 と一致、ネットワークが要る**。**terrio-js の退行は残る**。確認用のスクリプト（`scripts/compare_with_gdal.py`、`run_notebook_cells.py`、`check_terrio_js_node.mjs`）をリポジトリに足した（作業用ファイルが環境の掃除で消えたため）。
+
+# /traces/catch-up-0-14-2
+- status: verified(0.14.2、played、volatile)
+- 2026-12-18 に 0.14.2(0.10.0 から 6 版)を確認した(`plays/2026-12-18-0-14-2-catch-up.md`)。**直った**: 日本語の相対パスの panic、`warp --dstalpha`、FlatGeobuf の CLI の範囲読み込み(207 KiB)。**変わらない**: terrio-js の大きなラスタ PMTiles の panic、`warp` の既定、ジオイドの値、`terrio tile`。`TILING_SCHEME` は警告つきで未対応。GDAL 3.13.4・PDAL で、画素 19 項目・点群 21 種は 0.10.0 と同じ結果。0.11〜0.14 の新機能の大半は未確認(`stated`)。
 
 # /traces/catch-up-0-9-0
 - status: verified
@@ -563,11 +571,11 @@
 
 # /inventory/verification-coverage
 - status: volatile
-- 版: **0.10.0**(2026-11-27。再実行: 既知の穴、画素の比較 19 項目、GeoParquet・FlatGeobuf、COG の窓と縮小、ノートブック 26 セル、MCP、terrio-js の Node 確認、ジオイド)。0.9.0(2026-11-19)。0.7.0 での確認（11-04、11-07）のうち、0.9.0 で再実行したのは「既知の穴」「画素の比較」「GeoParquet・FlatGeobuf」「ノートブック」「terrio-js の 6 試料」「MCP」「STAC POST」「遠隔 Zarr」「OGC API」「GRIB の info」。それ以外は 0.7.0 の値。0.7.0 での確認（11-04、11-07）の記述。移植元の踏み跡 46 本のうち、`stale` は 0 本。ただし**動かして確かめ直したのは一部**で、ほかは見出しと CHANGELOG を読んだだけ(`/open-questions/unverified-0-7-0-areas`)。
+- 版: **0.14.2**(2026-12-18。再実行: 既知の穴、画素の比較 19 項目、点群フィルタ 21 種、FlatGeobuf の CLI、terrio-js の Node 確認、ジオイド、`--dstalpha`、`TILING_SCHEME`。ほかは未実施)。0.10.0(2026-11-27。再実行: 既知の穴、画素の比較 19 項目、GeoParquet・FlatGeobuf、COG の窓と縮小、ノートブック 26 セル、MCP、terrio-js の Node 確認、ジオイド)。0.9.0(2026-11-19)。0.7.0 での確認（11-04、11-07）のうち、0.9.0 で再実行したのは「既知の穴」「画素の比較」「GeoParquet・FlatGeobuf」「ノートブック」「terrio-js の 6 試料」「MCP」「STAC POST」「遠隔 Zarr」「OGC API」「GRIB の info」。それ以外は 0.7.0 の値。0.7.0 での確認（11-04、11-07）の記述。移植元の踏み跡 46 本のうち、`stale` は 0 本。ただし**動かして確かめ直したのは一部**で、ほかは見出しと CHANGELOG を読んだだけ(`/open-questions/unverified-0-7-0-areas`)。
 
 # /inventory/upstream-drafts
 - status: volatile
-- 有効な下書き 3 件(Zarr の日本語パス、COG の `TILING_SCHEME` と `--dstalpha`、CLI の FlatGeobuf の全量取得)。取り下げ 6 件(ジオイド、`--ot Int16`、南極点、docs/rust.md、CP932、CSV の追記)。投稿済み 1 件(#159)。投稿は hfu。
+- 有効な下書き 2 件(terrio-js の退行〔最優先〕、COG の `TILING_SCHEME`)。**0.14.2 で内容が解決したもの 2 件**(Zarr の日本語パス、FlatGeobuf の CLI の範囲読み込み。`--dstalpha` も入った)は投稿不要(`drafts/upstream/README.md`)。取り下げ 6 件(ジオイド、`--ot Int16`、南極点、docs/rust.md、CP932、CSV の追記)。投稿済み 1 件(#159)。投稿は hfu。
 
 # /inventory/plays-index
 - status: volatile
@@ -579,7 +587,7 @@
 
 # /inventory/next-actions
 - status: volatile
-- 2026-11-27 時点。①**新版が出たら追随**（`/procedures/recheck-on-new-version`。0.10.0 まで済み。確認用のスクリプトは `scripts/`）。②機能の理解を深める（`/inventory/feature-depth` の候補: OGC API Features・WFS の値、`preview` の画像、MCP の書き込み、点群の残り）。③**盲検の実行**（別の AI に、受け入れテストの節と結果を除いたコピーを渡して質問し、`result` を記入。hfu 待ち）。④人による確認（`reviewed`。hfu 待ち）。⑤上流への下書きの投稿（hfu。最優先は terrio-js の退行）。⑥定期実行にリポジトリを割り当てる（hfu。`QUESTIONS.md`）。⑦大きさの管理（`/inventory/size`）。
+- 2026-11-27 時点。①**新版が出たら追随**（`/procedures/recheck-on-new-version`。0.14.2 まで済み。ただし 0.11〜0.14 は一部だけ。確認用のスクリプトは `scripts/`）。②機能の理解を深める（`/inventory/feature-depth` の候補: OGC API Features・WFS の値、`preview` の画像、MCP の書き込み、点群の残り）。③**盲検の実行**（別の AI に、受け入れテストの節と結果を除いたコピーを渡して質問し、`result` を記入。hfu 待ち）。④人による確認（`reviewed`。hfu 待ち）。⑤上流への下書きの投稿（hfu。最優先は terrio-js の退行）。⑥定期実行にリポジトリを割り当てる（hfu。`QUESTIONS.md`）。⑦大きさの管理（`/inventory/size`）。
 
 # /inventory/feature-depth
 - status: volatile
