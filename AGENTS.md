@@ -9,11 +9,11 @@
 1. terrio で、クラウドネイティブなデータを、クラウドネイティブに触って遊びきる。
 2. その遊びから得た知識を、**miso（旧称 kcaim）の方式で、1 つの Markdown ファイル `miso/terrio.md` に**残す。これが**正本（マスター）**。
 
-**2026-11-07 の方針（hfu の案）**: 最初は kcai の方式（`knowledge/` の踏み跡 46 本）で始めたが、その内容を `miso/terrio.md` に移植し、以後は `miso/terrio.md` を正本として育てる。`knowledge/` は**凍結した記録**（terrio 0.7.0、2026-11-04 の確認が最後）として残し、消さない。詳しい手順・数値の表・再現の根拠が要るときは、`miso/terrio.md` の `kcai:<id>` から辿る。`plays/`（作業の記録）と `drafts/upstream/`（上流への下書き）は続ける。
+`miso/terrio.md` を正本として育てる（hfu の方針、2026-11-07）。`knowledge/`（踏み跡 46 本）は**凍結した記録**（terrio 0.7.0、2026-11-04 の確認が最後）として残し、消さない。詳しい手順・数値の表・再現の根拠が要るときは、`miso/terrio.md` の `kcai:<id>` から辿る。`plays/`（作業の記録）と `drafts/upstream/`（上流への下書き）は続ける。
 
 [dwg7/kcai](https://github.com/dwg7/kcai)（Knowledge Co-created with AI、AI と共創した知識。kcai は AI の名前ではなく、BYOA のための知識表現）の最初期のインスタンスの一つで、コンセプトを小さく実地で試す場です。原則・形式は kcai に従います。食い違いを見つけたら `DECISIONS.md` に書き、管理責任者（hfu）に知らせます。
 
-terrio は Qiusheng Wu さん（opengeos）による、GDAL を使わない Pure Rust の地理空間データ入出力ライブラリ（MIT）。CLI（`terrio`）、Python（`pip install terrio`）、JavaScript/WebAssembly（npm `terrio-js`）、Rust、MCP サーバー（`terrio mcp`）から使えます。2026-10-14 に始まったばかりで変化が速く、知識がすぐ古くなります。
+terrio は Qiusheng Wu さん（opengeos）による、GDAL を使わない Pure Rust の地理空間データ入出力ライブラリ（MIT）。CLI（`terrio`）、Python（`pip install terrio`）、JavaScript/WebAssembly（npm `terrio-js`）、Rust、MCP サーバー（`terrio mcp`）から使えます。2026-10-14 に始まり、変化が速く、知識がすぐ古くなります。
 
 - リポジトリ: https://github.com/opengeos/terrio
 - ドキュメント: https://terrio.dev （以前は terrio.opengeos.org。今は terrio.dev に転送される。s のない opengeo.org は別ドメイン）
