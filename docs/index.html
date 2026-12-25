@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>kcai-terrio ブラウザで遊ぶ</title>
+<title>miso-terrio ブラウザで遊ぶ</title>
 <style>
   :root { --bg:#fbfbf8; --fg:#1d2127; --muted:#5b6470; --card:#ffffff; --line:#d9dde3; --accent:#1f6f5c; --bad:#b3261e; --ok:#1f6f5c; }
   @media (prefers-color-scheme: dark) {
@@ -32,11 +32,11 @@
 </head>
 <body>
 <main>
-  <h1>kcai-terrio：ブラウザで terrio を遊ぶ</h1>
+  <h1>miso-terrio：ブラウザで terrio を遊ぶ</h1>
   <p class="muted">
     <a href="https://github.com/opengeos/terrio">terrio</a>（Qiusheng Wu さん作、MIT）を WebAssembly（<code>terrio-js</code>）でこのページに読み込みます。
     データを取りに行くのは<strong>あなたのブラウザ</strong>です（相手側の CORS 設定に左右されます）。
-    踏み跡は <a href="#traces">下の一覧</a>（<a href="https://github.com/dwg7/kcai-terrio/tree/main/knowledge">knowledge/</a>）、正本は <a href="https://github.com/dwg7/kcai-terrio/blob/main/miso/terrio.md">miso/terrio.md</a>（1 ファイル。助言は <code>/decision-support/advice-for-dwg7</code>）、遊びの記録は <a href="https://github.com/dwg7/kcai-terrio/tree/main/plays">plays/</a>。
+    踏み跡は <a href="#traces">下の一覧</a>（<a href="https://github.com/dwg7/miso-terrio/tree/main/knowledge">knowledge/</a>）、正本は <a href="https://github.com/dwg7/miso-terrio/blob/main/miso/terrio.md">miso/terrio.md</a>（1 ファイル。助言は <code>/decision-support/advice-for-dwg7</code>）、遊びの記録は <a href="https://github.com/dwg7/miso-terrio/tree/main/plays">plays/</a>。
   </p>
   <p id="status" class="muted">terrio-js を読み込み中…</p>
 
@@ -51,7 +51,7 @@
       <button id="btn-crs">変換</button>
     </div>
     <pre id="out-crs">（東京駅の座標が初期値です）</pre>
-    <p class="muted">座標は「経度 緯度」の順。東西（x）、南北（y）の順で出ます。測地系の格子補正やジオイドは入っていません（<a href="https://github.com/dwg7/kcai-terrio/blob/main/knowledge/jgd2011-plane-rectangular-transform.md">踏み跡を読む</a>）。</p>
+    <p class="muted">座標は「経度 緯度」の順。東西（x）、南北（y）の順で出ます。測地系の格子補正やジオイドは入っていません（<a href="https://github.com/dwg7/miso-terrio/blob/main/knowledge/jgd2011-plane-rectangular-transform.md">踏み跡を読む</a>）。</p>
   </section>
 
   <section>
@@ -80,7 +80,7 @@
   </p>
   <section id="traces">
     <h2>5. 凍結した踏み跡の一覧</h2>
-    <p class="muted">terrio で遊んで確かめたことの記録です。<strong>2026-11-07 に凍結</strong>し、正本は <a href="https://github.com/dwg7/kcai-terrio/blob/main/miso/terrio.md">miso/terrio.md</a> に移りました（<code>knowledge/README.md</code> を読み込んで表示します）。<strong>状態が draft のものは、人が確認していません</strong>。<code>played</code> は実際に動かしたもの、<code>read-docs</code> / <code>read-source</code> は読んだだけです。</p>
+    <p class="muted">terrio で遊んで確かめたことの記録です。<strong>2026-11-07 に凍結</strong>し、正本は <a href="https://github.com/dwg7/miso-terrio/blob/main/miso/terrio.md">miso/terrio.md</a> に移りました（<code>knowledge/README.md</code> を読み込んで表示します）。<strong>状態が draft のものは、人が確認していません</strong>。<code>played</code> は実際に動かしたもの、<code>read-docs</code> / <code>read-source</code> は読んだだけです。</p>
     <p id="traces-status" class="muted">読み込み中…</p>
     <table id="traces-table" hidden><thead><tr><th>踏み跡</th><th>状態</th><th>版</th><th>確かめた日</th><th>確かめ方</th></tr></thead><tbody></tbody></table>
   </section>
@@ -211,8 +211,8 @@ results.ready = true;
 (async () => {
   const st = document.getElementById("traces-status"), tb = document.querySelector("#traces-table tbody");
   try {
-    const base = "https://github.com/dwg7/kcai-terrio/blob/main/knowledge/";
-    const r = await fetch("https://raw.githubusercontent.com/dwg7/kcai-terrio/main/knowledge/README.md");
+    const base = "https://github.com/dwg7/miso-terrio/blob/main/knowledge/";
+    const r = await fetch("https://raw.githubusercontent.com/dwg7/miso-terrio/main/knowledge/README.md");
     if (!r.ok) throw new Error("HTTP " + r.status);
     let n = 0;
     for (const line of (await r.text()).split("\n")) {
@@ -227,7 +227,7 @@ results.ready = true;
     document.getElementById("traces-table").hidden = false;
     st.textContent = n + " 件";
   } catch (e) {
-    st.innerHTML = '読み込めませんでした（' + String(e.message).replace(/</g, "&lt;") + '）。<a href="https://github.com/dwg7/kcai-terrio/tree/main/knowledge">knowledge/</a> を直接ご覧ください。';
+    st.innerHTML = '読み込めませんでした（' + String(e.message).replace(/</g, "&lt;") + '）。<a href="https://github.com/dwg7/miso-terrio/tree/main/knowledge">knowledge/</a> を直接ご覧ください。';
   }
 })();
 </script>

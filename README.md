@@ -1,6 +1,6 @@
 # miso-terrio
 
-（旧名 `kcai-terrio`。2026-12 に改称を決定。GitHub 上の改名が済むまで、URL は旧名）
+（旧名 `kcai-terrio`。2026-12-26 に改称）
 
 [terrio](https://github.com/opengeos/terrio)（GDAL を使わない Pure Rust の地理空間データ入出力ライブラリ）で、**クラウドネイティブなデータをクラウドネイティブに触って遊びきり**、その遊びから得た知識を、**1 つの Markdown ファイル [`miso/terrio.md`](miso/terrio.md)**（[miso](https://github.com/dwg7/miso)、旧称 kcaim の方式）に残すリポジトリです。最初は [kcai](https://github.com/dwg7/kcai)（Knowledge Co-created with AI（AI と共創した知識））の方式の踏み跡で始め（kcai の最初期のインスタンスの一つ）、2026-11-07 に miso の 1 ファイルに移して**正本**にしました。「変化の速い分野で、版と確認日を記録する仕組みが役に立つか」を試す場でもあります。
 
