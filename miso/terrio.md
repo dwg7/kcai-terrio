@@ -172,7 +172,7 @@
 # /procedures/recheck-on-new-version
 - status: normative
 - terrio の新版(PyPI・crates.io・npm)が出たら: ①CHANGELOG と docs の差分を読む。②新版の wheel で `scripts/recheck_known_issues.sh` を実行する。③画素の比較(`dem` ほか。**GDAL との比較は `--grid-invariant false` つきの `warp` と、新旧の GDAL で**)・公式ノートブック・terrio-js の公開ページ(**大きなラスタ PMTiles の試料を含む**)・GeoParquet / FlatGeobuf の CLI の取得量(5 GB の `JPN.parquet` の bbox)を再実行する。④確かめられなかった項目は `volatile`(miso-terrio では `stale`)にする。⑤`kcai:advice-for-dwg7` と、このファイルの `/acceptance-tests/…` を更新する。
-- 注意: 定期実行(毎日 7:23 JST)があるが、実行側のセッションにリポジトリが入っていないと push できない(`/traces/schedule-push-failure`)。
+- 注意: 定期実行は毎週月曜 7:23 JST(2026-12-26 から。リポジトリを割り当てた専用セッションを起こす)。以前の毎日の実行は、リポジトリが割り当てられず push できなかった(`/traces/schedule-push-failure`)。
 
 # /procedures/japanese-data-checklist
 - status: normative
