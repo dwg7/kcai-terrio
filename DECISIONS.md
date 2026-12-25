@@ -260,3 +260,9 @@
 - GitHub 上の改名は hfu が行う（この環境のプロキシは、リポジトリ設定の変更を拒否する）。`README.md`・`AGENTS.md`・`QUESTIONS.md`・`miso/terrio.md`・`scripts/` の名前と、定期実行の指示を直した。`docs/index.html` の URL は、先に直すとリンクが切れるので、改名の後に直す。
 - 過去の記録（`knowledge/`、`plays/`、この文書、`miso/ASSESSMENT.md`）は旧名のまま残す。GitHub の旧 URL は転送されるが、**GitHub Pages の旧 URL（`https://dwg7.unopengis.org/kcai-terrio/`）は転送されない**。新しい URL は `https://dwg7.unopengis.org/miso-terrio/`。
 - （追記）hfu が GitHub 上の改名を済ませた。`docs/index.html` の URL と `README.md` の注記を直した。
+
+## 2026-12-26: 定期実行を、週 1 回・専用セッション方式に変更
+
+- hfu の指示（確実に実行されるように、頻度も見直す）。毎日の実行は、毎回新しいセッションで、リポジトリが割り当てられず、push できなかった（2026-12-25 の実行も、0.15.0 の確認を終えたが push で拒否された）。
+- `dwg7/miso-terrio` を割り当てたセッション「miso-terrio 定期追随」を作り、毎週月曜 7:23 JST に起こす。最初に push の可否を確かめ、駄目なら重い作業をせずに報告する。
+- 頻度の根拠: terrio-js の公開は 10 月に 10 回以上、11 月は 5 回、12 月は 19 日までに 7 回で、数日おき。週 1 回なら、数版をまとめて追える。旧い毎日の定期実行は停止した（削除はしていない）。

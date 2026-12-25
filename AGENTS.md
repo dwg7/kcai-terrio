@@ -45,7 +45,7 @@ terrio は Qiusheng Wu さん（opengeos）による、GDAL を使わない Pure
 4. **比較用の GDAL・PDAL**（conda-forge）: `curl -sSL https://micro.mamba.pm/api/micromamba/linux-64/latest -o mm.tar.bz2 && tar xjf mm.tar.bz2 bin/micromamba && MAMBA_ROOT_PREFIX=/tmp/work/mm/root ./bin/micromamba create -y -n g -c conda-forge "libgdal-core>=3.13" gdal pdal libgdal-grib`。使うとき: `PATH=/tmp/work/mm/root/envs/g/bin:<venv>/bin:$PATH PROJ_DATA=…/envs/g/share/proj GDAL_DATA=…/envs/g/share/gdal CURL_CA_BUNDLE=/root/.ccr/ca-bundle.crt`（GRIB は `GDAL_DRIVER_PATH=…/envs/g/lib/gdalplugins`）。tippecanoe は `apt-get install tippecanoe`。
 5. **確認用のスクリプト（`scripts/`）**: `recheck_known_issues.sh <terrio>`（既知の穴）、`compare_with_gdal.py`（ラスタの画素 19 項目）、`compare_pointcloud_filters.py <laz>`（点群フィルタ 21 種）、`run_notebook_cells.py <ipynb>…`（公式ノートブック）、`check_terrio_js_node.mjs <dir>`（terrio-js の `openUrl`。1 URL ずつ別プロセスで）、`upstream_index.py`（下書きの一覧）、`check_miso.py`・`validate_knowledge.py`（形式の検査）。
 6. **終わりに**: `miso/terrio.md`・`plays/`・`SOURCES.md`・`drafts/upstream/`・`DECISIONS.md` を更新し、`check_miso.py` を通して、`main` に push する。`/tmp/work` の一時ファイルを消す。
-- 注意: この環境の git プロキシは、ブランチの削除を拒否する。定期実行（毎日 7:23 JST）は、リポジトリがそのセッションのソースに入っていないと push できない（`QUESTIONS.md`）。terrio-js の Node 確認は `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt` が要る。
+- 注意: この環境の git プロキシは、ブランチの削除を拒否する。定期実行は毎週月曜 7:23 JST。このリポジトリを割り当てた専用セッション（「miso-terrio 定期追随」）を起こす方式で、そのセッションをアーカイブすると止まる。terrio-js の Node 確認は `NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt` が要る。
 
 ## 凍結した踏み跡（knowledge/）
 

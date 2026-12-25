@@ -10,7 +10,7 @@
 
 ## B. 要対応
 
-4. **新版確認の定期実行（毎日 7:23 JST）は、リポジトリがそのセッションのソースに入っておらず、push が拒否されます**。AI の側から直せません。claude.ai の定期実行の設定で、`dwg7/miso-terrio` をソースに追加してください（直るまでは、私が起きたときに手元で確かめ直します）。止めてもよいか。
+4. （対応中、2026-12-26）新版確認の定期実行は、リポジトリを割り当てた専用セッションを週 1 回（月曜 7:23 JST）起こす方式に変えた。最初の実行で push できるかを確かめる。hfu の作業は不要。
 5. **`dwg7/miso` の `MIGRATION.md` の移行表に `miso-terrio`（旧 `kcai-terrio`）の行を足してください**（私は書けません）。内容: `kcai-terrio` から `miso-terrio` に改称（2026-12、hfu の決定。「`kcai-*` は変えない」の例外）。`miso/terrio.md`（正本）、`scripts/check_miso.py`、凍結した `knowledge/`。
 6. **上流への下書き（`drafts/upstream/README.md`）の投稿**は hfu。いま有効な 4 件のうち、**最優先は terrio-js 0.9.0・0.10.0 の退行**（30 GB のラスタ PMTiles の `openUrl` が panic。0.8.0 は開く。再現手順つき）。次に、Zarr の日本語の相対パスの panic、COG の `TILING_SCHEME` と `--dstalpha`、FlatGeobuf の CLI の全量取得（GeoParquet の部分は 0.9.0 で解決したので、FlatGeobuf だけに絞る）。投稿が遅れると別の人に先に直される（これまで 3 件が先に直った）。
 
