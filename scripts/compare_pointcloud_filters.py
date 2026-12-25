@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""terrio の点群フィルタを PDAL と、同じ入力・同じ引数で突き合わせる（kcai-terrio の確認用）。
+"""terrio の点群フィルタを PDAL と、同じ入力・同じ引数で突き合わせる（miso-terrio の確認用）。
 
 使い方: PATH=<pdal の bin>:<terrio の bin>:$PATH python3 scripts/compare_pointcloud_filters.py input.laz [--workdir DIR]
 出力の追加の次元（PDAL の CamelCase と terrio の snake_case は、小文字・下線なしで照合）と、点数・Classification の

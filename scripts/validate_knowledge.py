@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 REQUIRED = ["id", "title", "status", "sources", "authors", "reviewed_by", "updated", "related"]
-STATUSES = {"draft", "reviewed", "stable", "stale", "deprecated"}  # stale: kcai-terrio 独自(DECISIONS.md)
+STATUSES = {"draft", "reviewed", "stable", "stale", "deprecated"}  # stale: miso-terrio 独自(DECISIONS.md)
 HEADINGS = ["## 要点", "## 詳しく", "## よくあるまちがい", "## 出典"]
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 AI_RE = re.compile(r"AI\s*支援(あり|なし)")

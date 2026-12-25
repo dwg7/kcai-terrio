@@ -254,3 +254,8 @@
 - 直った: 日本語の相対パスの panic、`warp --dstalpha`、FlatGeobuf の CLI の範囲読み込み。残る: terrio-js の大きなラスタ PMTiles の panic（最優先の下書き）、`TILING_SCHEME`（警告つきで未対応）。上流の下書き 2 件（Zarr、FlatGeobuf）は不要（`obsolete`）にした。
 - 画素 19 項目・点群 21 種は 0.10.0 と同じ結果。0.11〜0.14 の新機能の大半は未確認。次の候補は、公式ノートブック・MCP・GeoParquet・Zarr/GRIB の再実行と、OGC API Features・WFS の比較。
 
+## 2026-12-26: リポジトリを miso-terrio に改称（hfu の決定）
+
+- `dwg7/kcai-terrio` を `dwg7/miso-terrio` に改称する。2026-11-07 の「名前は変えない」を改める（`dwg7/miso` の「`kcai-*` は変えない」の例外）。
+- GitHub 上の改名は hfu が行う（この環境のプロキシは、リポジトリ設定の変更を拒否する）。`README.md`・`AGENTS.md`・`QUESTIONS.md`・`miso/terrio.md`・`scripts/` の名前と、定期実行の指示を直した。`docs/index.html` の URL は、先に直すとリンクが切れるので、改名の後に直す。
+- 過去の記録（`knowledge/`、`plays/`、この文書、`miso/ASSESSMENT.md`）は旧名のまま残す。GitHub の旧 URL は転送されるが、**GitHub Pages の旧 URL（`https://dwg7.unopengis.org/kcai-terrio/`）は転送されない**。新しい URL は `https://dwg7.unopengis.org/miso-terrio/`。

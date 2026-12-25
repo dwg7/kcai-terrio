@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""terrio と GDAL の画素を、小さな公開データで突き合わせる（kcai-terrio の確認用）。
+"""terrio と GDAL の画素を、小さな公開データで突き合わせる（miso-terrio の確認用）。
 
 使い方:
   PATH=<GDAL の bin>:<terrio の bin>:$PATH python3 scripts/compare_with_gdal.py [--workdir DIR]

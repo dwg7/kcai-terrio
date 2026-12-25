@@ -1,4 +1,4 @@
-// terrio-js を Node で動かし、遠隔の形式を openUrl で開けるかを確かめる（kcai-terrio の確認用）。
+// terrio-js を Node で動かし、遠隔の形式を openUrl で開けるかを確かめる（miso-terrio の確認用）。
 // 使い方: (cd 作業ディレクトリ && npm install terrio-js@<版>) && node scripts/check_terrio_js_node.mjs <作業ディレクトリ> [URL...]
 // 通信にプロキシが要る環境では NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=<CA バンドル> を付ける。
 import fs from 'node:fs';

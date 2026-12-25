@@ -21,31 +21,31 @@
 - concept-version: dwg7/kcaim の CONCEPT.md、2026-11-07(コミット 8f85cd6)。形式は 2026-11-04(a9bfc83)から変わらず、呼び名だけが **miso**(旧称 kcaim / KCAIM)に改められた。この試作は a9bfc83 の本文で作ったので、名前は旧称のまま
 - 呼び名: miso(旧称 kcaim)。ファイルは `miso/terrio.md`。
 - 種別: **探索・理解型**(terrio を理解し比較する)に、**運用型**の層(dwg7 の地理空間の前処理を terrio で置き換えられるかの判断支援)を載せる。
-- 作成: hfu の指示のもと、AI(Claude)が書いた。**人による内容確認は未了**。`dwg7/kcai-terrio` の踏み跡 46 本(`knowledge/`)から移植(2026-11-07)。
+- 作成: hfu の指示のもと、AI(Claude)が書いた。**人による内容確認は未了**。`dwg7/miso-terrio` の踏み跡 46 本(`knowledge/`)から移植(2026-11-07)。
 - 範囲: terrio 0.3.2〜**0.14.2**(2026-10-20〜12-16)の挙動。0.11.0〜0.14.2 は、2026-12-18 に一部だけ動かした(`/traces/catch-up-0-14-2`)。確かめた版は各オブジェクトに書く。
 - 範囲外: ①terrio の最新版(0.14.2 より新しい版)。②GDAL・PROJ・PDAL そのものの使い方。③terrio の内部設計の評価、法的な判断(ライセンスの適否)。④日本以外のデータの網羅的な確認。⑤terrio への投稿・働きかけ(人が個人として行う)。
 - 観察者の位置: 書き手は terrio の**外部観察者**。作者でも上流の貢献者でもない。動かした範囲(`played`)と、ドキュメント・ソースを読んだだけの範囲(`read-docs` / `read-source`)を区別する。大きなデータ・認証が要る環境・Windows/macOS は確かめていない(Linux x86_64 のみ)。
 - 単位: ほとんどの事実は「**terrio のある版 × あるインターフェース**(CLI / Python / JS / Rust / MCP)」の組を単位とする。インターフェースで挙動が違う(`/assets/cloud-native-reads`)。
-- 正本: この `.md` ファイル。`dwg7/kcai-terrio` の `knowledge/` の踏み跡 46 本は、**拡張の根拠**として別に残してある(`/system-record/relation-to-kcai`)。
+- 正本: この `.md` ファイル。`dwg7/miso-terrio` の `knowledge/` の踏み跡 46 本は、**拡張の根拠**として別に残してある(`/system-record/relation-to-kcai`)。
 - 機微情報: 含まない。公開データ・公開ドキュメントだけを使った。
 
 # /system-record/vocabulary-map
 - status: normative
-- 内容の状態(中核の語彙)と、kcai-terrio の踏み跡での対応:
+- 内容の状態(中核の語彙)と、miso-terrio の踏み跡での対応:
   - `verified`: 実際に動かして確かめた(`verified_how: played`)。**何を、どの版で、どの環境で確かめたかを限定して使う。**
   - `stated`: ドキュメントやソースがそう述べる(`read-docs` / `read-source`)。動かしていない。
   - `derived`: 確かめた事実からの導き(助言、読み取り)。
   - `volatile`: 版が上がると変わりうる。terrio の事実の大半がこれに当たる。**確かめた版を必ず付ける。**
   - `open`: 未確認・未解決。
 - 結果の語(受け入れテスト): `pass` / `partial` / `fail` / `volatile` / `untested`。
-- 対応表: kcai-terrio の `status: draft` ≒ 人が未確認の `verified`/`stated`。`stale` ≒ `volatile` で、新しい版で未確認。`reviewed` は人が確認した印(このインスタンスではまだ無い)。
+- 対応表: miso-terrio の `status: draft` ≒ 人が未確認の `verified`/`stated`。`stale` ≒ `volatile` で、新しい版で未確認。`reviewed` は人が確認した印(このインスタンスではまだ無い)。
 
 # /system-record/relation-to-kcai
 - status: derived
-- `dwg7/kcai-terrio` は kcai の形式(1 ファイル 1 主題の踏み跡、`knowledge/`、46 本)で始まり、2026-11-07 に、その内容をこのファイルに**移植して正本を移した**(hfu の案)。`knowledge/` は**凍結**(terrio 0.7.0、2026-11-04 の確認が最後)。新しい知識、更新、受け入れテストは、このファイルに書く。凍結した木は消さない(詳しい手順・数値の表・版ごとの確認の履歴の根拠)。
+- `dwg7/miso-terrio` は kcai の形式(1 ファイル 1 主題の踏み跡、`knowledge/`、46 本)で始まり、2026-11-07 に、その内容をこのファイルに**移植して正本を移した**(hfu の案)。`knowledge/` は**凍結**(terrio 0.7.0、2026-11-04 の確認が最後)。新しい知識、更新、受け入れテストは、このファイルに書く。凍結した木は消さない(詳しい手順・数値の表・版ごとの確認の履歴の根拠)。
 - kcai の「踏み跡」は共有の単位で、このファイルの `/sources/…` と `/assets/…` に当たる。このファイルの `/traces/…` は**運用の踏み跡**で、`plays/` と `DECISIONS.md` に当たる(CONCEPT §7.1)。
 - 個々の踏み跡の id は、このファイル内で `kcai:<id>`(例: `kcai:cloud-native-read-behavior-matrix`)と書いて指す。`knowledge/<id>.md` に元の詳しい記述がある。**木とこのファイルが食い違うときは、このファイルが新しい**(木は凍結)。
-- kcai-terrio は kcai のインスタンス(共有地の踏み跡のリポジトリ)でもあるので、名前は `kcai-terrio` のまま(`dwg7/miso` の命名の規則: `kcai-*` は変えない)。
+- リポジトリの名前は `miso-terrio`(旧名 `kcai-terrio`。2026-12、hfu の決定で改称)。`dwg7/miso` の命名の規則は「`kcai-*` は変えない」なので、その例外に当たる。凍結した `knowledge/`・`plays/`・`DECISIONS.md` の過去の記述には、旧名が残る。
 
 # /authorities/precedence
 - status: normative(このインスタンス内の取り決め)
@@ -171,7 +171,7 @@
 
 # /procedures/recheck-on-new-version
 - status: normative
-- terrio の新版(PyPI・crates.io・npm)が出たら: ①CHANGELOG と docs の差分を読む。②新版の wheel で `scripts/recheck_known_issues.sh` を実行する。③画素の比較(`dem` ほか。**GDAL との比較は `--grid-invariant false` つきの `warp` と、新旧の GDAL で**)・公式ノートブック・terrio-js の公開ページ(**大きなラスタ PMTiles の試料を含む**)・GeoParquet / FlatGeobuf の CLI の取得量(5 GB の `JPN.parquet` の bbox)を再実行する。④確かめられなかった項目は `volatile`(kcai-terrio では `stale`)にする。⑤`kcai:advice-for-dwg7` と、このファイルの `/acceptance-tests/…` を更新する。
+- terrio の新版(PyPI・crates.io・npm)が出たら: ①CHANGELOG と docs の差分を読む。②新版の wheel で `scripts/recheck_known_issues.sh` を実行する。③画素の比較(`dem` ほか。**GDAL との比較は `--grid-invariant false` つきの `warp` と、新旧の GDAL で**)・公式ノートブック・terrio-js の公開ページ(**大きなラスタ PMTiles の試料を含む**)・GeoParquet / FlatGeobuf の CLI の取得量(5 GB の `JPN.parquet` の bbox)を再実行する。④確かめられなかった項目は `volatile`(miso-terrio では `stale`)にする。⑤`kcai:advice-for-dwg7` と、このファイルの `/acceptance-tests/…` を更新する。
 - 注意: 定期実行(毎日 7:23 JST)があるが、実行側のセッションにリポジトリが入っていないと push できない(`/traces/schedule-push-failure`)。
 
 # /procedures/japanese-data-checklist
