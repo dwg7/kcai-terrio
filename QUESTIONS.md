@@ -10,7 +10,7 @@
 
 ## B. 要対応
 
-4. （解決、2026-12-26）新版確認の定期実行は、週 1 回（月曜 7:23 JST）の専用セッションで `main` に push できることを確かめた。hfu の作業は不要。
+4. （解決、2026-12-26）新版確認の定期実行は、リポジトリを割り当てた専用セッションを週 1 回（月曜 7:23 JST）起こす方式に変えた。同じ経路の初回実行で、0.15.0 の追随（c7f3d2d）が main に push された。hfu の作業は不要。専用セッションはアーカイブしない。
 5. **`dwg7/miso` の `MIGRATION.md` の移行表に `miso-terrio`（旧 `kcai-terrio`）の行を足してください**（私は書けません）。内容: `kcai-terrio` から `miso-terrio` に改称（2026-12、hfu の決定。「`kcai-*` は変えない」の例外）。`miso/terrio.md`（正本）、`scripts/check_miso.py`、凍結した `knowledge/`。
 6. **上流への下書き（`drafts/upstream/README.md`）の投稿**は hfu。いま有効なのは 2 件で、どちらも 0.15.0 で再現を確かめて書き直した。**最優先は terrio-js 0.9.0〜0.15.0 の退行**（30 GB のラスタ PMTiles の `openUrl` が panic。0.8.0 は開く）。次に COG の `TILING_SCHEME` の対応の要望。投稿が遅れると別の人に先に直される（これまで 3 件が先に直った）。
 
